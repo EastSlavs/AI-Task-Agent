@@ -1,0 +1,50 @@
+# Environments, dependency caches and generated executables
+.venv/
+venv/
+wheelhouse/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.spec
+AITaskAgent.exe
+
+# Runtime state: settings, per-task logs, browser profiles and downloads,
+# known_hosts, Android caches/build logs, instance lock, local credentials.
+data/
+logs/
+*.log
+*.report.txt
+known_hosts
+browser_profile/
+browser_profiles/
+
+# Local connection configuration and secrets. Import real server config from
+# data/private/ or a location outside the repository.
+.env
+.env.*
+!.env.example
+config.local.*
+settings.json
+servers*.json
+!servers.example.json
+servers*.txt
+keys/
+*.pem
+*.key
+*.pfx
+*.p12
+*.ppk
+*.keystore
+*.jks
+id_rsa*
+id_ed25519*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

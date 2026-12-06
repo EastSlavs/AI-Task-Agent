@@ -1,0 +1,2 @@
+# Optional local browser tools; basic command/SSH tasks do not need this.
+playwright>=1.45,<2

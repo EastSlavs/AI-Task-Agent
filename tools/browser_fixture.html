@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>AI Agent 浏览器功能测试页</title>
+<style>
+body { font: 16px system-ui, sans-serif; max-width: 850px; margin: 24px auto;
+       padding: 0 18px; line-height: 1.65; color: #172d3d; background: #f4f7f9; }
+main { background: white; border: 1px solid #dbe4ea; border-radius: 10px; padding: 20px; }
+label { display: block; margin: 8px 0; }
+input, select, button { font: inherit; padding: 5px 10px; }
+button { margin-right: 8px; }
+#result { color: #136c64; font-weight: bold; }
+</style>
+</head>
+<body>
+<main>
+<h1>浏览器功能测试页</h1>
+<p>这是本机离线测试页。不会发送任何外部请求。</p>
+<form id="sampleForm">
+<label>测试内容 <input id="query" type="text" placeholder="请输入测试内容" value="PRIVATE_INPUT_SENTINEL"></label>
+<label>模拟密码 <input id="password" type="password" value="PRIVATE_PASSWORD_SENTINEL"></label>
+<label>分类 <select id="category"><option>甲</option><option>乙</option></select></label>
+<button type="submit">提交测试</button>
+<button type="button" id="clear">清空测试输入</button>
+</form>
+<p id="result" aria-live="polite">尚未提交测试</p>
+<p><a href="/download" download>下载测试文件</a></p>
+<p><a href="/?page=second">打开第二页链接</a></p>
+<p hidden>PRIVATE_HIDDEN_SENTINEL</p>
+<div style="display:none">PRIVATE_CSS_HIDDEN_SENTINEL</div>
+<div contenteditable="true" aria-label="测试编辑框">PRIVATE_EDITABLE_SENTINEL</div>
+<hr>
+<p>下面是长网页文字。末尾证据需滚动、分页或按关键词读取。</p>
+<section id="long"><h2>长文章</h2></section>
+<p id="bottom">END_EVIDENCE_2026 · 已到网页末尾</p>
+</main>
+<script>
+const form=document.querySelector("#sampleForm");
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  document.querySelector("#result").textContent=
+    document.querySelector("#query").value.length ? "FORM_SUBMITTED：测试表单已提交" : "输入不能为空";
+});
+document.querySelector("#clear").addEventListener("click",()=>{
+  document.querySelector("#query").value="";
+  document.querySelector("#result").textContent="已清空测试输入";
+});
+const article=document.querySelector("#long");
+for(let i=1;i<=100;i++) {
+  const p=document.createElement("p");
+  p.textContent="段落 "+i+"：这是本地生成的浏览器分页与滚动测试内容。".repeat(5);
+  article.append(p);
+}
+</script>
+</body>
+</html>
