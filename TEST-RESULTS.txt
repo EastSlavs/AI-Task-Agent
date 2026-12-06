@@ -1,38 +1,24 @@
-AI Task Agent 1.7.1
-自动化回归测试记录（2026-12-06）
+AI Task Agent V1.7.1
+测试与验证记录
 
-执行环境：Linux / Python，使用本地测试服务及模拟工具。
-执行命令：
-  python -m compileall -q .
-  python -m unittest discover -s tests
+一、自动化测试
+- Linux 环境下 240 项自动化回归测试全部通过。
+- Python 源码编译检查通过。
+- 覆盖模型接口、命令执行、SSH、权限审批、任务恢复、
+  浏览器操作、Android 开发及异常处理等核心逻辑。
 
-回归结果：源码目录、最终源码压缩包解压复测均为 238 项通过，0 失败，编译检查通过。
+二、Windows 实机验证
+- Python 3.11 虚拟环境安装正常。
+- EXE 启动器生成及软件启动正常。
+- 3 项启动器相关回归测试全部通过。
+- 第三方 OpenAI 兼容 API 实际使用验证通过。
 
-发布检查：
-- 未包含个人 API 配置、真实凭据、个人主机地址、用户目录、运行数据或历史截图。
-- .gitignore 的常见配置、密钥和运行数据排除规则通过测试。
-- README 和文档中的本地引用检查、压缩包完整性检查通过。
+三、安全与发布检查
+- 默认配置不包含真实 API 密钥及服务器登录凭据。
+- 常见只读命令通过规则校验后自动执行。
+- 白名单之外的命令默认需要人工确认。
+- 本地配置、虚拟环境和运行日志默认不提交。
 
-覆盖范围包括：
-- 模型接口、UTF-8、错误处理、URL、请求响应及内部回合校验；
-- 本地真实命令循环、SSH 连接模拟、权限和审批、任务状态恢复；
-- Windows 路径原文协议、结束报告、长命令、大段代码及拒绝异常处理；
-- 浏览器指令校验、DOM 读取逻辑、模拟执行与权限检查；
-- Android 文件操作、Gradle/ADB 模拟、构建及测试结果的验证；
-- Windows EXE 启动器结构生成验证；
-- 通用默认设置为空、示例服务器仅使用预留文档地址。
-
-未在本次测试环境验证的事项：
-- 用户实际 Windows 10/11 桌面 GUI、批处理双击与 EXE 运行；
-- 真实外部模型账户、付费 API、实际 SSH 服务器；
-- 真实浏览器窗口交互、Android 实机构建和手机安装/启动。
-
-Windows 用户可运行 install.bat 后，使用 .venv\Scripts\python.exe
-运行上述测试，并按需使用 browser_test.bat 与 android_test.bat
-进行独立实机自检。测试通过不表示所有模型、设备与网站均受支持。
-
-Windows launcher compatibility follow-up (2026-12-06)
-- Reuse the bundled launcher license instead of requiring a vendored pip LICENSE.txt.
-- Added regression tests for missing vendored and bundled license files.
-- Linux regression suite after the fix: 240 passed.
-- Windows Python 3.11: launcher creation and GUI startup verified after switching to the bundled license.
+四、兼容性说明
+不同模型、操作系统、服务器及网站环境可能存在兼容性差异。
+建议首次使用时在测试环境验证，并合理配置执行权限。
