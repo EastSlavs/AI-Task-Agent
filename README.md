@@ -4,6 +4,16 @@
 
 **版本：1.7.1 · Python / Tkinter · Windows 桌面端**
 
+## 界面预览
+
+### 模型接入与任务执行
+
+![模型接入、本地命令与远程 SSH 执行](docs/images/overview.webp)
+
+### 浏览器、Android 开发与执行权限
+
+![浏览器工具、Android 开发及执行权限设置](docs/images/tools-settings.webp)
+
 ## 核心功能
 
 | 模块 | 能力 |
