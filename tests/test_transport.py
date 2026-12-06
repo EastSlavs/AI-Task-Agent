@@ -356,3 +356,32 @@ class LauncherTests(unittest.TestCase):
             self.assertTrue((Path(folder)/"LAUNCHER-LICENSE.txt").is_file())
             with zipfile.ZipFile(path) as archive:
                 compile(archive.read("__main__.py"),"__main__.py","exec")
+
+    def test_windows_launcher_without_vendored_license(self):
+        from tools import create_launcher as launcher
+        license_data=(launcher.ROOT/"LAUNCHER-LICENSE.txt").read_bytes()
+        stub_data=(launcher.STUB/"w64.exe").read_bytes()
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)/"project"
+            stub=Path(folder)/"distlib"
+            root.mkdir()
+            stub.mkdir()
+            (stub/"w64.exe").write_bytes(stub_data)
+            (root/"LAUNCHER-LICENSE.txt").write_bytes(license_data)
+            self.assertFalse((stub/"LICENSE.txt").exists())
+            with patch.object(launcher,"ROOT",root), patch.object(launcher,"STUB",stub):
+                path=launcher.build_launcher(root)
+                external=launcher.build_launcher(root/"output")
+            self.assertTrue(path.read_bytes().startswith(b"MZ"))
+            self.assertTrue(external.is_file())
+            self.assertEqual((root/"LAUNCHER-LICENSE.txt").read_bytes(),license_data)
+            self.assertEqual((external.parent/"LAUNCHER-LICENSE.txt").read_bytes(),license_data)
+
+    def test_missing_project_launcher_license_fails_before_writing_exe(self):
+        from tools import create_launcher as launcher
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            with patch.object(launcher,"ROOT",root):
+                with self.assertRaises(FileNotFoundError):
+                    launcher.build_launcher(root)
+            self.assertFalse((root/"AITaskAgent.exe").exists())

@@ -30,3 +30,9 @@ AI Task Agent 1.7.1
 Windows 用户可运行 install.bat 后，使用 .venv\Scripts\python.exe
 运行上述测试，并按需使用 browser_test.bat 与 android_test.bat
 进行独立实机自检。测试通过不表示所有模型、设备与网站均受支持。
+
+Windows launcher compatibility follow-up (2026-12-06)
+- Reuse the bundled launcher license instead of requiring a vendored pip LICENSE.txt.
+- Added regression tests for missing vendored and bundled license files.
+- Linux regression suite after the fix: 240 passed.
+- Windows Python 3.11: launcher creation and GUI startup verified after switching to the bundled license.

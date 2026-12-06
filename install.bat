@@ -27,8 +27,11 @@ if errorlevel 1 goto dependency_failed
 if errorlevel 1 goto dependency_failed
 echo.
 ".venv\Scripts\python.exe" -X utf8 tools\create_launcher.py
-if errorlevel 1 echo Optional launcher generation failed. Use start.bat instead.
-echo Installation complete. Run start.bat or the generated AITaskAgent.exe.
+if errorlevel 1 (
+  echo Installation complete. Optional launcher generation failed. Run start.bat.
+) else (
+  echo Installation complete. Run start.bat or the generated AITaskAgent.exe.
+)
 echo Optional browser tools: run install_browser.bat.
 pause
 exit /b 0
